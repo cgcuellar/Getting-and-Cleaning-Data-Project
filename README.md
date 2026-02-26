@@ -57,3 +57,39 @@ The resulting clean dataset is in this repository at: `data/cleaned.txt`. It con
 X_* - feature values (one row of 561 features for a single activity)
 Y_* - activity identifiers (for each row in X_*)
 subject_* - subject identifiers for rows in X_*
+
+## VWAP Premarket Reclaim Analysis (Python)
+
+A new script `vwap_strategy_analysis.py` is included to evaluate this thesis:
+
+1. Premarket has a surge (default: at least 15%).
+2. During regular session, price trades below session VWAP.
+3. After the first below-VWAP event, price returns to premarket high (or above).
+
+### Expected CSV format
+
+Required columns:
+
+- `time` (e.g. `09:35:00`)
+- `open`
+- `high`
+- `low`
+- `close`
+- `volume`
+- `symbol`
+- `date` (e.g. `2024-01-02`)
+
+### Run
+
+```bash
+python vwap_strategy_analysis.py your_bars.csv --output-csv results.csv
+```
+
+Useful options:
+
+- `--surge-threshold 0.15` (15%)
+- `--surge-baseline low` (or `open`)
+- `--timezone America/New_York`
+- session windows: `--premarket-start`, `--premarket-end`, `--regular-start`, `--regular-end`
+
+The script calculates rolling VWAP from premarket start through regular session after import, prints summary probabilities, and writes per-day results to CSV.
